@@ -2,96 +2,120 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light only">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf8f4">
 <title>Dongho Song</title>
 <meta name="description" content="Dongho Song, Professor of Finance, Johns Hopkins University Carey Business School.">
+<link rel="canonical" href="https://donghosong.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Dongho Song">
+<meta property="og:description" content="Professor of Finance, Johns Hopkins University, Carey Business School.">
+<meta property="og:url" content="https://donghosong.com/">
+<meta property="og:image" content="https://donghosong.com/portrait.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1424'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='15' font-weight='700' fill='%23ffffff'%3EDS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* One open page, no boxes. Each year stands once in a slim column at the left,
+   its papers run beside it, and the journal sits at the right. */
 :root{
   color-scheme:light;
-  --bg:#fafaf9; --surface:#ffffff; --text:#1c1917; --muted:#6b6560; --faint:#a8a29e;
-  --line:#e7e5e4; --accent:#1d4ed8; --accent-soft:#dbe6fe; --chip:#f5f5f4;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -12px rgba(0,0,0,.08);
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --bg:#faf8f4; --ink:#0f1b2d; --ink2:#36445a; --muted:#5d6878; --line:#cfc9bb; --accent:#8c1c2e;
+  --label:176px; --gap:40px; --side:318px; --ycol:56px; --ygap:24px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;
-  -webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:960px;margin:0 auto;padding:0 24px}
-
-/* hero */
-.hero{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;padding:56px 0 48px}
-h1{font-weight:650;font-size:32px;line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
-.role{font-size:20px;color:var(--muted);margin:0 0 32px;line-height:1.5}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 .nw{white-space:nowrap}
-.role strong{color:var(--text);font-weight:400}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:10px 18px;border-radius:999px;
-  border:1px solid var(--line);background:var(--surface);transition:.2s;box-shadow:var(--shadow)}
-.btn:hover{transform:translateY(-1px);border-color:var(--faint)}
-.btn svg{width:15px;height:15px}
-.portrait{position:relative;width:192px;aspect-ratio:4/5}
-.portrait img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;border-radius:20px}
+.skip{position:absolute;left:-999px;top:8px;z-index:60;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;font-size:14px}
+.skip:focus{left:12px}
+.page{max-width:1140px;margin:0 auto;padding:80px max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left))}
 
-/* sections */
-section{padding:56px 0;border-top:1px solid var(--line)}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-h2{font-weight:600;font-size:28px;letter-spacing:-.02em;margin:0}
+/* name */
+.top{display:grid;grid-template-columns:var(--label) minmax(0,1fr);column-gap:var(--gap);align-items:center}
+.portrait{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:12px;background:#dfe4ec}
+h1{font:600 32px/1.2 var(--sans);letter-spacing:-.022em;margin:0 0 10px}
+.role{margin:0;font-size:17px;line-height:1.55;color:var(--ink2)}
+.role strong{font-weight:500;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:6px 28px;margin:18px 0 0;font-size:15.5px;font-weight:500}
+.links a,.plain a,.code{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px;transition:color .15s ease,text-decoration-color .15s ease}
+.links a:hover,.plain a:hover{color:var(--accent);text-decoration-color:currentColor}
 
-/* tags */
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tag{font-size:13.5px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--muted);display:inline-flex;align-items:center;gap:6px}
-.tag.hot{background:var(--accent-soft);color:var(--accent)}
-.tag.link:hover{color:var(--text)}
-.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+/* sections: a heading, then one group per year */
+section{margin-top:76px;scroll-margin-top:24px}
+.head{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-bottom:24px}
+h2{font:600 20px/1.3 var(--sans);letter-spacing:-.014em;margin:0}
+.years{display:grid;row-gap:30px}
+.yg{display:grid;grid-template-columns:var(--ycol) minmax(0,1fr);column-gap:var(--ygap)}
+.yr{align-self:start;position:sticky;top:18px;font-size:14.5px;font-weight:500;line-height:24px;color:var(--muted);font-variant-numeric:tabular-nums}
+.list{list-style:none;margin:0;padding:0;display:grid;row-gap:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) var(--side);column-gap:var(--gap);align-items:start}
+h3{font:500 17px/1.42 var(--sans);letter-spacing:-.006em;margin:0;text-wrap:pretty}
+h3 a{transition:color .15s ease}
+h3 a:hover{color:var(--accent)}
+.by{margin:3px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.code:hover{color:var(--ink);text-decoration-color:currentColor}
+.side{font-size:14px;line-height:1.5;padding-top:3px}
+.journal{color:var(--accent);font-weight:500}
+.plain{row-gap:8px;font-size:15.5px;font-weight:400;line-height:1.5}
 
-/* publications */
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.search{position:relative}
-.search input{font:inherit;font-size:15px;width:220px;padding:8px 14px 8px 34px;border-radius:999px;border:1px solid var(--line);
-  background:var(--surface);color:var(--text);outline:none;transition:.2s}
-.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--faint)}
-.pubs{list-style:none;margin:0;padding:0}
-.pub{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:20px 12px;margin:0 -12px;border-radius:14px}
-.pub .y{font-size:15.5px;color:var(--faint);font-variant-numeric:tabular-nums;padding-top:2px}
-.pub .y.same{visibility:hidden}
-.pub h3{font-size:18.5px;font-weight:500;line-height:1.4;margin:0 0 4px;letter-spacing:-.005em}
-.pub h3 a{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 1px no-repeat;transition:background-size .3s,color .2s}
-.pub h3 a:hover{color:var(--accent);background-size:100% 1px}
-.pub .meta{font-size:15.5px;color:var(--muted)}
-.pub .journal{color:var(--accent);font-weight:500}
-.pub .code{color:var(--muted);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:3px;transition:text-decoration-color .2s}
-.pub .code:hover{text-decoration-color:var(--muted)}
-.pub .fwd{font-size:13px;font-weight:500;color:var(--accent);background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;font-style:normal}
-.empty{color:var(--faint);padding:24px 0;display:none}
+.search{display:none;width:var(--side)}
+.js .search{display:flex;align-items:baseline;gap:14px}
+.search input{font:inherit;font-size:14px;width:150px;padding:3px 0 5px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s ease,box-shadow .15s ease}
+.search input::placeholder{color:var(--muted)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none}
+.search input:focus{border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.count{margin:0;font-size:13px;color:var(--muted)}
+.empty{margin:0;color:var(--muted);font-size:14.5px;padding-left:calc(var(--ycol) + var(--ygap))}
 
-footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:13px;color:var(--faint)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{margin-top:104px;padding:0 0 48px;font-size:13.5px;color:var(--muted)}
 
-/* reveal */
-.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .7s ease,transform .7s ease}
-.js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-
-@media (max-width:760px){
-  .pub{grid-template-columns:1fr;gap:4px}
-  .pub h3{font-size:17.5px}
-  .pub .meta{font-size:15px}
-  h1{font-size:28px}
-  h2{font-size:25px}
-  .pub .y.same{display:none}
-  .wrap{padding:0 16px}
-  .hero{grid-template-columns:1fr;gap:32px;padding:40px 0 36px}
-  .portrait{width:128px;order:-1}
-  .search input{width:100%}
-  .search,.tools{width:100%}
-  h2{font-weight:600;font-size:28px;letter-spacing:-.02em;margin:0}
+@media (max-width:999px){
+  :root{--gap:32px;--side:220px;--ycol:52px;--ygap:20px}
+  .page{padding-top:56px}
+  .top{grid-template-columns:150px minmax(0,1fr)}
+  section{margin-top:64px}
+  .search{width:auto}
+  footer{margin-top:80px;padding-left:0}
+}
+@media (max-width:639px){
+  .page{padding:36px max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+  .top{display:block}
+  .portrait{width:118px;margin-bottom:22px}
+  h1{font-size:28px;margin-bottom:8px}
+  .role{font-size:16.5px}
+  .links{margin-top:18px;gap:6px 18px;font-size:15px}
+  section{margin-top:54px}
+  .head{margin-bottom:18px}
+  h2{font-size:19px}
+  .years{row-gap:26px}
+  .yg{display:block}
+  .yr{position:static;margin-bottom:8px}
+  .yr:empty{display:none}
+  .row{display:block}
+  .side{padding-top:0;margin-top:4px}
+  .side:empty{display:none}
+  .search input{font-size:16px;width:140px}
+  .empty{padding-left:0}
+  footer{margin-top:64px;padding-bottom:36px}
+}
+.by a{white-space:nowrap}
+@media (hover:none) and (pointer:coarse){
+  .search input{font-size:16px}
+  .links a,.plain a{padding:8px 0;margin:-8px 0}
+}
+@media print{
+  body{background:#fff}
+  .skip,.search{display:none!important}
+  .yr{position:static}
+  .page{padding-top:0}
 }
 </style>
 <!-- Default Statcounter code for Dong webpage http://donghosong.com -->
@@ -102,96 +126,262 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 </script>
 <script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
 <!-- End of Statcounter Code -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Dongho Song","jobTitle":"Professor of Finance","url":"https://donghosong.com/","image":"https://donghosong.com/portrait.jpg","email":"mailto:dongho.song@jhu.edu","affiliation":{"@type":"CollegeOrUniversity","name":"Johns Hopkins University, Carey Business School"},"sameAs":["https://scholar.google.com/citations?user=z9TGeXYAAAAJ"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <noscript><div class="statcounter"><a title="Web Analytics" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13047391/0/344fc969/1/" alt="Web Analytics"></a></div></noscript>
 
+<div class="page">
+<header class="top">
+  <img class="portrait" src="portrait.jpg" width="640" height="800" alt="Portrait of Dongho Song" fetchpriority="high">
+  <div>
+    <h1>Dongho Song</h1>
+    <p class="role"><strong>Professor of Finance</strong><br><span class="nw">Johns Hopkins University,</span> <span class="nw">Carey Business School</span></p>
+    <p class="links">
+      <a href="DonghoSong-CV.pdf" target="_blank" rel="noopener">CV</a>
+      <a href="https://scholar.google.com/citations?user=z9TGeXYAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="mailto:dongho.song@jhu.edu">dongho.song@jhu.edu</a>
+    </p>
+  </div>
+</header>
 
-<main class="wrap">
-  <header class="hero">
-    <div class="reveal">
-      <h1>Dongho Song</h1>
-      <p class="role"><strong>Professor of Finance</strong><br><span class="nw">Johns Hopkins University,</span> <span class="nw">Carey Business School</span></p>
-      <div class="actions">
-        <a class="btn" href="DonghoSong-CV.pdf" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
-          CV</a>
-        <a class="btn" href="https://scholar.google.com/citations?user=z9TGeXYAAAAJ&hl=en" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
-          Google Scholar</a>        <a class="btn" href="mailto:dongho.song@jhu.edu">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-          dongho.song@jhu.edu</a>
-      </div>
+<main id="main">
+<section id="working-papers">
+  <div class="head"><h2>Working Papers</h2></div>
+  <div class="years">
+    <div class="yg">
+      <div class="yr">2026</div>
+      <ul class="list">
+        <li class="row" data-year="2026">
+          <div>
+            <h3><a href="https://www.dropbox.com/scl/fi/bsnmm8ouft2tk2bnkl1oo/How_Globalization.pdf?rlkey=34bub78pz8o1p4kkpaa731g39&amp;st=66vxzyjd&amp;dl=0" target="_blank" rel="noopener">How Globalization Unravels: A Ricardian Model of Endogenous Trade Policy</a></h3>
+            <p class="by">with Jesús Fernández-Villaverde and Tomohide Mineyama</p>
+          </div>
+          <div class="side"></div>
+        </li>
+      </ul>
     </div>
-    <div class="portrait reveal"><img src="dsong_centered.png" alt="Portrait of Dongho Song"></div>
-  </header>
-
-  <section id="working-papers">
-    <div class="sec-head reveal"><h2>Working Papers</h2></div>
-    <ul class="pubs">
-      <li class="pub"><span class="y">2026</span><div><h3><a href="https://www.dropbox.com/scl/fi/bsnmm8ouft2tk2bnkl1oo/How_Globalization.pdf?rlkey=34bub78pz8o1p4kkpaa731g39&st=66vxzyjd&dl=0" target="_blank" rel="noopener">How Globalization Unravels: A Ricardian Model of Endogenous Trade Policy</a></h3><p class="meta">with Jesús Fernández-Villaverde and Tomohide Mineyama</p></div></li>
-      <li class="pub"><span class="y">2025</span><div><h3><a href="https://www.dropbox.com/scl/fi/f3kpzyux8m299b5vwwfap/Fragmentation.pdf?rlkey=7m1q2lcof1sutuduz5derkeio&st=jl72x0iz&dl=0" target="_blank" rel="noopener">Are We Fragmented Yet? Measuring Geopolitical Fragmentation and Its Causal Effects</a></h3><p class="meta">with Jesús Fernández-Villaverde and Tomohide Mineyama</p>
-        <div class="tags"><span class="tag hot"><span class="dot"></span>R&amp;R, Review of Economic Studies</span><a class="tag link" href="https://geopol-fragmentation-index.com/" target="_blank" rel="noopener">Geopolitical Fragmentation Index ↗</a></div></div></li>
-    </ul>
-  </section>
-
-  <section id="publications">
-    <div class="sec-head reveal">
-      <h2>Publications</h2>
-      <div class="tools">
-        <label class="search">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input id="q" type="search" placeholder="Search papers" aria-label="Search publications">
-        </label>
-      </div>
+    <div class="yg">
+      <div class="yr">2025</div>
+      <ul class="list">
+        <li class="row" data-year="2025">
+          <div>
+            <h3><a href="https://www.dropbox.com/scl/fi/f3kpzyux8m299b5vwwfap/Fragmentation.pdf?rlkey=7m1q2lcof1sutuduz5derkeio&amp;st=jl72x0iz&amp;dl=0" target="_blank" rel="noopener">Are We Fragmented Yet? Measuring Geopolitical Fragmentation and Its Causal Effects</a></h3>
+            <p class="by">with Jesús Fernández-Villaverde and Tomohide Mineyama</p>
+          </div>
+          <div class="side"><span class="journal">R&amp;R, Review of Economic Studies</span></div>
+        </li>
+      </ul>
     </div>
+  </div>
+</section>
 
-    <ul class="pubs" id="pubs">
-      <li class="pub" data-j="REStud"><span class="y">2026</span><div><h3><a href="https://www.dropbox.com/scl/fi/ucsqyoeh1x8i8kbfz8de8/BianchiNicoloSong_inflation_bc_Full_paper.pdf?rlkey=p2sftb0qzqvtk6ln18ozxg9b3&st=3i6jcp7g&dl=0" target="_blank" rel="noopener">Inflation and Real Activity over the Business Cycle</a></h3><p class="meta">with Francesco Bianchi and Giovanni Nicolò · <span class="journal">Review of Economic Studies</span><span class="fwd">forthcoming</span> · <a class="code" href="code/ReStud-Replication-Package.zip">Code</a></p></div></li>
-      <li class="pub" data-j="JF"><span class="y">2026</span><div><h3><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jofi.70092" target="_blank" rel="noopener">The Real Channel for Nominal Bond-Stock Puzzles</a></h3><p class="meta">with Mikhail Chernov and Lars Lochstoer · <span class="journal">Journal of Finance</span><span class="fwd">forthcoming</span> · <a class="code" href="https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fjofi.70092&amp;file=jofi70092-supp-0002-SuppMat.zip" target="_blank" rel="noopener">Code</a></p></div></li>
-      <li class="pub" data-j="AEJ: Macro"><span class="y">2026</span><div><h3><a href="https://www.aeaweb.org/articles?id=10.1257/mac.20220312&&from=f" target="_blank" rel="noopener">Deciphering Federal Reserve Communication via Text Analysis of Alternative FOMC Statements</a></h3><p class="meta">with Taeyoung Doh and Shu-Kuei Yang · <span class="journal">American Economic Journal: Macroeconomics</span> · <a class="code" href="https://doi.org/10.3886/E238704V1" target="_blank" rel="noopener">Code</a></p></div></li>
-      <li class="pub" data-j="J. Econometrics"><span class="y">2026</span><div><h3><a href="https://www.sciencedirect.com/science/article/pii/S0304407626000138?dgcid=coauthor" target="_blank" rel="noopener">The Comovement of Voter Preferences: Insights from U.S. Presidential Election Prediction Markets Beyond Polls</a></h3><p class="meta">with Mikhail Chernov and Vadim Elenev · <span class="journal">Journal of Econometrics</span></p></div></li>
-      <li class="pub" data-j="JF"><span class="y">2024</span><div><h3><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jofi.13336" target="_blank" rel="noopener">The Term Structure of Covered Interest Rate Parity Violations</a></h3><p class="meta">with Patrick Augustin, Mikhail Chernov, Lukas Schmid · <span class="journal">Journal of Finance</span></p></div></li>
-      <li class="pub" data-j="JFE"><span class="y">2024</span><div><h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304405X24000138" target="_blank" rel="noopener">Fearing the Fed: How Wall Street Reads Main Street</a></h3><p class="meta">with Vadim Elenev, Tzuo Law, and Amir Yaron · <span class="journal">Journal of Financial Economics</span></p></div></li>
-      <li class="pub" data-j="IJCB"><span class="y">2024</span><div><h3><a href="https://www.ijcb.org/journal/ijcb24q4a5.pdf" target="_blank" rel="noopener">Real-Time Forecasting with a (Standard) Mixed-Frequency VAR During a Pandemic</a></h3><p class="meta">with Frank Schorfheide · <span class="journal">International Journal of Central Banking</span> · <a class="code" href="code/MFVAR-2023.zip">Code</a></p></div></li>
-      <li class="pub" data-j="JEDC"><span class="y">2023</span><div><h3><a href="https://www.sciencedirect.com/science/article/pii/S0165188922002846" target="_blank" rel="noopener">The Long-Term Impact of the COVID-19 Unemployment Shock on Life Expectancy and Mortality Rates</a></h3><p class="meta">with Francesco Bianchi and Giada Bianchi · <span class="journal">Journal of Economic Dynamics and Control</span></p></div></li>
-      <li class="pub" data-j="JBES"><span class="y">2023</span><div><h3><a href="https://www.tandfonline.com/doi/full/10.1080/07350015.2022.2097912?journalCode=ubes20" target="_blank" rel="noopener">News-Driven Uncertainty Fluctuations</a></h3><p class="meta">with Jenny Tang · <span class="journal">Journal of Business and Economic Statistics</span></p></div></li>
-      <li class="pub" data-j="JFE"><span class="y">2021</span><div><h3><a href="https://www.sciencedirect.com/science/article/pii/S0304405X21002361?via%3Dihub" target="_blank" rel="noopener">The Term Structure of Equity Risk Premia</a></h3><p class="meta">with Ravi Bansal, Shane Miller, and Amir Yaron · <span class="journal">Journal of Financial Economics</span> · <a class="code" href="code/BMSY.zip">Code</a></p></div></li>
-      <li class="pub" data-j="JFE"><span class="y">2021</span><div><h3><a href="https://www.sciencedirect.com/science/article/pii/S0304405X20302841" target="_blank" rel="noopener">Benchmark Interest Rates when the Government is Risky</a></h3><p class="meta">with Patrick Augustin, Mikhail Chernov, and Lukas Schmid · <span class="journal">Journal of Financial Economics</span></p></div></li>
-      <li class="pub" data-j="JFE"><span class="y">2020</span><div><h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304405X19302922?via%3Dihub" target="_blank" rel="noopener">Sovereign Credit Risk and Exchange Rates: Evidence from CDS Quanto Spreads</a></h3><p class="meta">with Patrick Augustin and Mikhail Chernov · <span class="journal">Journal of Financial Economics</span></p></div></li>
-      <li class="pub" data-j="Econometrica"><span class="y">2018</span><div><h3><a href="https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA14308" target="_blank" rel="noopener">Identifying Long-Run Risks: A Bayesian Mixed-Frequency Approach</a></h3><p class="meta">with Frank Schorfheide and Amir Yaron · <span class="journal">Econometrica</span> · <a class="code" href="code/SSY-CODE.zip">Code</a></p></div></li>
-      <li class="pub" data-j="RFS"><span class="y">2017</span><div><h3><a href="https://academic.oup.com/rfs/article/30/8/2761/3788530" target="_blank" rel="noopener">Bond Market Exposures to Macroeconomic and Monetary Policy Risks</a></h3><p class="meta"><span class="journal">Review of Financial Studies</span></p></div></li>
-      <li class="pub" data-j="J. Econometrics"><span class="y">2016</span><div><h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304407615002857" target="_blank" rel="noopener">Improving GDP Measurement: A Measurement-Error Perspective</a></h3><p class="meta">with Borağan Aruoba, Francis Diebold, Jeremy Nalewaik, and Frank Schorfheide · <span class="journal">Journal of Econometrics</span></p></div></li>
-      <li class="pub" data-j="JBES"><span class="y">2015</span><div><h3><a href="https://www.tandfonline.com/doi/abs/10.1080/07350015.2014.954707" target="_blank" rel="noopener">Real-time Forecasting with a Mixed-Frequency VAR</a></h3><p class="meta">with Frank Schorfheide · <span class="journal">Journal of Business and Economic Statistics</span></p></div></li>
-    </ul>
-    <p class="empty" id="empty">No publications match.</p>
-  </section>
+<section id="publications">
+  <div class="head">
+    <h2>Publications</h2>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search" aria-label="Search publications" autocomplete="off" spellcheck="false">
+      <p class="count" id="count" aria-live="polite" hidden></p>
+    </div>
+  </div>
+  <div class="years" id="pubs">
+    <div class="yg">
+      <div class="yr">2026</div>
+      <ul class="list">
+        <li class="row" data-year="2026">
+          <div>
+            <h3><a href="papers/Bianchi_Nicolo_Song_Inflation_Real_Activity.pdf" target="_blank" rel="noopener">Inflation and Real Activity over the Business Cycle</a></h3>
+            <p class="by">with Francesco Bianchi and Giovanni Nicolò · <a class="code" href="papers/Bianchi_Nicolo_Song_Inflation_Real_Activity_Online_Appendix.pdf" target="_blank" rel="noopener">Online Appendix</a> · <a class="code" href="code/ReStud-Replication-Package.zip">Code</a></p>
+          </div>
+          <div class="side"><span class="journal">Review of Economic Studies</span></div>
+        </li>
+        <li class="row" data-year="2026">
+          <div>
+            <h3><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jofi.70092" target="_blank" rel="noopener">The Real Channel for Nominal Bond-Stock Puzzles</a></h3>
+            <p class="by">with Mikhail Chernov and Lars Lochstoer · <a class="code" href="https://onlinelibrary.wiley.com/action/downloadSupplement?doi=10.1111%2Fjofi.70092&amp;file=jofi70092-supp-0002-SuppMat.zip" target="_blank" rel="noopener">Code</a></p>
+          </div>
+          <div class="side"><span class="journal">Journal of Finance</span></div>
+        </li>
+        <li class="row" data-year="2026">
+          <div>
+            <h3><a href="https://www.aeaweb.org/articles?id=10.1257/mac.20220312&amp;&amp;from=f" target="_blank" rel="noopener">Deciphering Federal Reserve Communication via Text Analysis of Alternative FOMC Statements</a></h3>
+            <p class="by">with Taeyoung Doh and Shu-Kuei Yang · <a class="code" href="https://doi.org/10.3886/E238704V1" target="_blank" rel="noopener">Code</a></p>
+          </div>
+          <div class="side"><span class="journal">American Economic Journal: Macroeconomics</span></div>
+        </li>
+        <li class="row" data-year="2026">
+          <div>
+            <h3><a href="https://www.sciencedirect.com/science/article/pii/S0304407626000138?dgcid=coauthor" target="_blank" rel="noopener">The Comovement of Voter Preferences: Insights from U.S. Presidential Election Prediction Markets Beyond Polls</a></h3>
+            <p class="by">with Mikhail Chernov and Vadim Elenev</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Econometrics</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2024</div>
+      <ul class="list">
+        <li class="row" data-year="2024">
+          <div>
+            <h3><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/jofi.13336" target="_blank" rel="noopener">The Term Structure of Covered Interest Rate Parity Violations</a></h3>
+            <p class="by">with Patrick Augustin, Mikhail Chernov, Lukas Schmid</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Finance</span></div>
+        </li>
+        <li class="row" data-year="2024">
+          <div>
+            <h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304405X24000138" target="_blank" rel="noopener">Fearing the Fed: How Wall Street Reads Main Street</a></h3>
+            <p class="by">with Vadim Elenev, Tzuo Law, and Amir Yaron</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Financial Economics</span></div>
+        </li>
+        <li class="row" data-year="2024">
+          <div>
+            <h3><a href="https://www.ijcb.org/journal/ijcb24q4a5.pdf" target="_blank" rel="noopener">Real-Time Forecasting with a (Standard) Mixed-Frequency VAR During a Pandemic</a></h3>
+            <p class="by">with Frank Schorfheide · <a class="code" href="code/MFVAR-2023.zip">Code</a></p>
+          </div>
+          <div class="side"><span class="journal">International Journal of Central Banking</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2023</div>
+      <ul class="list">
+        <li class="row" data-year="2023">
+          <div>
+            <h3><a href="https://www.sciencedirect.com/science/article/pii/S0165188922002846" target="_blank" rel="noopener">The Long-Term Impact of the COVID-19 Unemployment Shock on Life Expectancy and Mortality Rates</a></h3>
+            <p class="by">with Francesco Bianchi and Giada Bianchi</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Economic Dynamics and Control</span></div>
+        </li>
+        <li class="row" data-year="2023">
+          <div>
+            <h3><a href="https://www.tandfonline.com/doi/full/10.1080/07350015.2022.2097912?journalCode=ubes20" target="_blank" rel="noopener">News-Driven Uncertainty Fluctuations</a></h3>
+            <p class="by">with Jenny Tang</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Business and Economic Statistics</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2021</div>
+      <ul class="list">
+        <li class="row" data-year="2021">
+          <div>
+            <h3><a href="https://www.sciencedirect.com/science/article/pii/S0304405X21002361?via%3Dihub" target="_blank" rel="noopener">The Term Structure of Equity Risk Premia</a></h3>
+            <p class="by">with Ravi Bansal, Shane Miller, and Amir Yaron · <a class="code" href="code/BMSY.zip">Code</a></p>
+          </div>
+          <div class="side"><span class="journal">Journal of Financial Economics</span></div>
+        </li>
+        <li class="row" data-year="2021">
+          <div>
+            <h3><a href="https://www.sciencedirect.com/science/article/pii/S0304405X20302841" target="_blank" rel="noopener">Benchmark Interest Rates when the Government is Risky</a></h3>
+            <p class="by">with Patrick Augustin, Mikhail Chernov, and Lukas Schmid</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Financial Economics</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2020</div>
+      <ul class="list">
+        <li class="row" data-year="2020">
+          <div>
+            <h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304405X19302922?via%3Dihub" target="_blank" rel="noopener">Sovereign Credit Risk and Exchange Rates: Evidence from CDS Quanto Spreads</a></h3>
+            <p class="by">with Patrick Augustin and Mikhail Chernov</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Financial Economics</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2018</div>
+      <ul class="list">
+        <li class="row" data-year="2018">
+          <div>
+            <h3><a href="https://onlinelibrary.wiley.com/doi/abs/10.3982/ECTA14308" target="_blank" rel="noopener">Identifying Long-Run Risks: A Bayesian Mixed-Frequency Approach</a></h3>
+            <p class="by">with Frank Schorfheide and Amir Yaron · <a class="code" href="papers/Schorfheide_Song_Yaron_Long_Run_Risks_Online_Appendix.pdf" target="_blank" rel="noopener">Online Appendix</a> · <a class="code" href="code/SSY-CODE.zip">Code</a></p>
+          </div>
+          <div class="side"><span class="journal">Econometrica</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2017</div>
+      <ul class="list">
+        <li class="row" data-year="2017">
+          <div>
+            <h3><a href="https://academic.oup.com/rfs/article/30/8/2761/3788530" target="_blank" rel="noopener">Bond Market Exposures to Macroeconomic and Monetary Policy Risks</a></h3>
+          </div>
+          <div class="side"><span class="journal">Review of Financial Studies</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2016</div>
+      <ul class="list">
+        <li class="row" data-year="2016">
+          <div>
+            <h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0304407615002857" target="_blank" rel="noopener">Improving GDP Measurement: A Measurement-Error Perspective</a></h3>
+            <p class="by">with Borağan Aruoba, Francis Diebold, Jeremy Nalewaik, and Frank Schorfheide</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Econometrics</span></div>
+        </li>
+      </ul>
+    </div>
+    <div class="yg">
+      <div class="yr">2015</div>
+      <ul class="list">
+        <li class="row" data-year="2015">
+          <div>
+            <h3><a href="https://www.tandfonline.com/doi/abs/10.1080/07350015.2014.954707" target="_blank" rel="noopener">Real-time Forecasting with a Mixed-Frequency VAR</a></h3>
+            <p class="by">with Frank Schorfheide</p>
+          </div>
+          <div class="side"><span class="journal">Journal of Business and Economic Statistics</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <p class="empty" id="empty" hidden>No publications match.</p>
+</section>
+
+<section id="data">
+  <div class="head"><h2>Data</h2></div>
+  <ul class="list plain">
+    <li><a href="https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/gdpplus" target="_blank" rel="noopener">GDPplus</a></li>
+    <li><a href="https://geopol-fragmentation-index.com/" target="_blank" rel="noopener">Geopolitical Fragmentation Index</a></li>
+  </ul>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="yr"></span> Dongho Song</span>
-  </div>
-</footer>
+<footer>© <span id="yr">2026</span> Dongho Song</footer>
+</div>
 
 <script>
 (function(){
-  document.getElementById('yr').textContent=new Date().getFullYear();
-
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -40px'});
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
-
-  var items=[].slice.call(document.querySelectorAll('#pubs .pub')), q=document.getElementById('q');
+  var d=document;
+  d.getElementById('yr').textContent=new Date().getFullYear();
+  var q=d.getElementById('q'), empty=d.getElementById('empty'), count=d.getElementById('count');
+  var groups=[].slice.call(d.querySelectorAll('#pubs .yg'));
+  var items=[].slice.call(d.querySelectorAll('#pubs .row'));
+  function norm(s){s=s.toLowerCase();return s.normalize?s.normalize('NFD').replace(/[\u0300-\u036f]/g,''):s}
+  var text=items.map(function(a){return norm(a.textContent+' '+a.getAttribute('data-year'))});
   function apply(){
-    var s=q.value.trim().toLowerCase(), n=0, last=null;
-    items.forEach(function(li){
-      var ok=!s||li.textContent.toLowerCase().indexOf(s)>=0;
-      li.style.display=ok?'':'none';
-      if(ok){n++;var y=li.querySelector('.y');y.classList.toggle('same',y.textContent===last);last=y.textContent;}
+    var terms=norm(q.value).split(/\s+/).filter(Boolean), n=0;
+    items.forEach(function(a,i){
+      var ok=terms.every(function(t){return text[i].indexOf(t)>=0});
+      a.hidden=!ok; if(ok)n++;
     });
-    document.getElementById('empty').style.display=n?'none':'block';
+    groups.forEach(function(g){g.hidden=!g.querySelector('.row:not([hidden])')});
+    empty.hidden=n>0;
+    count.hidden=!terms.length;
+    count.textContent=n+' of '+items.length;
   }
-  q.addEventListener('input',apply);apply();
+  q.addEventListener('input',apply);
+  q.addEventListener('keydown',function(e){if(e.key==='Escape'){q.value='';apply();q.blur()}});
 })();
 </script>
 </body>
