@@ -45,8 +45,10 @@ h1{font:600 32px/1.2 var(--sans);letter-spacing:-.022em;margin:0 0 10px}
 .role{margin:0;font-size:17px;line-height:1.55;color:var(--ink2)}
 .role strong{font-weight:500;color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:6px 28px;margin:18px 0 0;font-size:15.5px;font-weight:500}
-.links a,.plain a,.code{text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px;transition:color .15s ease,text-decoration-color .15s ease}
-.links a:hover,.plain a:hover{color:var(--accent);text-decoration-color:currentColor}
+.links a,.code{transition:color .15s ease}
+.links a:hover{color:var(--accent)}
+.plain a{transition:color .15s ease}
+.plain a:hover{color:var(--accent)}
 
 /* sections: a heading, then one group per year */
 section{margin-top:76px;scroll-margin-top:24px}
@@ -61,17 +63,18 @@ h3{font:500 17px/1.42 var(--sans);letter-spacing:-.006em;margin:0;text-wrap:pret
 h3 a{transition:color .15s ease}
 h3 a:hover{color:var(--accent)}
 .by{margin:3px 0 0;font-size:14.5px;line-height:1.55;color:var(--muted)}
-.code:hover{color:var(--ink);text-decoration-color:currentColor}
+.code{color:var(--ink2);font-weight:500}
+.code:hover{color:var(--accent)}
 .side{font-size:14px;line-height:1.5;padding-top:3px}
 .journal{color:var(--accent);font-weight:500}
 .plain{row-gap:8px;font-size:15.5px;font-weight:400;line-height:1.5}
 
 .search{display:none;width:var(--side)}
 .js .search{display:flex;align-items:baseline;gap:14px}
-.search input{font:inherit;font-size:14px;width:150px;padding:3px 0 5px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s ease,box-shadow .15s ease}
+.search input{font:inherit;font-size:14px;width:150px;padding:3px 0 5px;border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none;transition:border-color .15s ease,box-shadow .15s ease}
 .search input::placeholder{color:var(--muted)}
 .search input::-webkit-search-cancel-button{-webkit-appearance:none}
-.search input:focus{border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
+.search input:focus{border-bottom-color:var(--line)}
 .count{margin:0;font-size:13px;color:var(--muted)}
 .empty{margin:0;color:var(--muted);font-size:14.5px;padding-left:calc(var(--ycol) + var(--ygap))}
 
